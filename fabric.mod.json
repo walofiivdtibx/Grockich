@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "aether",
+  "version": "1.0.0",
+  "name": "Aether Client",
+  "description": "Utility client for 1.21.4",
+  "authors": ["Aether"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["AetherClient"]
+  },
+  "mixins": ["aether.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.4",
+    "fabric-api": "*"
+  }
+}
