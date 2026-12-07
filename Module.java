@@ -1,19 +1,22 @@
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import org.lwjgl.glfw.GLFW;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Module {
     protected final MinecraftClient mc = MinecraftClient.getInstance();
     private final String name;
+    private final String description;
     private final Category category;
     private boolean enabled;
     private int keyBind = GLFW.GLFW_KEY_UNKNOWN;
     private final List<Setting<?>> settings = new ArrayList<>();
 
-    public Module(String name, Category category) {
+    public Module(String name, String description, Category category) {
         this.name = name;
+        this.description = description;
         this.category = category;
     }
 
@@ -27,9 +30,10 @@ public abstract class Module {
 
     public boolean isEnabled() { return enabled; }
     public String getName() { return name; }
+    public String getDescription() { return description; }
     public Category getCategory() { return category; }
     public int getKeyBind() { return keyBind; }
-    public void setKeyBind(int key) { this.keyBind = key; }
+    public void setKeyBind(int keyBind) { this.keyBind = keyBind; }
     public List<Setting<?>> getSettings() { return settings; }
 
     protected <T extends Setting<?>> T addSetting(T setting) {

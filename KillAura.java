@@ -36,7 +36,7 @@ public class KillAura extends Module {
     private float silentYaw, silentPitch;
 
     public KillAura() {
-        super("KillAura", Category.COMBAT);
+        super("KillAura", "Automatically attacks entities", Category.COMBAT);
     }
 
     @Override

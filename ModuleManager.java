@@ -6,12 +6,14 @@ public class ModuleManager {
     private final List<Module> modules = new ArrayList<>();
 
     public void init() {
-        modules.add(new KillAura());
-        modules.add(new Sprint());
-        modules.add(new FullBright());
-        modules.add(new ClickGuiModule());
+        register(new KillAura());
+        register(new Sprint());
+        register(new FullBright());
+        register(new FPSDisplay());
+        register(new ClickGuiModule());
     }
 
+    private void register(Module m) { modules.add(m); }
     public List<Module> getModules() { return modules; }
     public List<Module> getModulesByCategory(Category c) {
         return modules.stream().filter(m -> m.getCategory() == c).collect(Collectors.toList());

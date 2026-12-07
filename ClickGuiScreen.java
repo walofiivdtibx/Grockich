@@ -53,7 +53,7 @@ public class ClickGuiScreen extends Screen {
         Panel(Category cat, int x, int y) { this.cat = cat; this.x = x; this.y = y; }
 
         void render(DrawContext ctx, int mx, int my) {
-            List<Module> mods = AetherClient.MODULES.getModulesByCategory(cat);
+            List<Module> mods = Aether.MODULE_MANAGER.getModulesByCategory(cat);
             ctx.fill(x, y, x + W, y + H, 0xFF1A1A1A);
             ctx.fill(x, y + H - 1, x + W, y + H, 0xFF00CED1);
             ctx.drawCenteredTextWithShadow(textRenderer, cat.getName(), x + W/2, y + 4, 0xFFFFFFFF);
@@ -86,7 +86,7 @@ public class ClickGuiScreen extends Screen {
                 if (btn == 0) { dragging = true; offX = (int)(mx-x); offY = (int)(my-y); return true; }
             }
             if (!open) return false;
-            List<Module> mods = AetherClient.MODULES.getModulesByCategory(cat);
+            List<Module> mods = Aether.MODULE_MANAGER.getModulesByCategory(cat);
             int cy = y + H;
             for (Module m : mods) {
                 if (mx >= x && mx <= x+W && my >= cy && my <= cy+H && btn == 0) {

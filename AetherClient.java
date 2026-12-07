@@ -7,27 +7,32 @@ import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
 
 public class AetherClient implements ClientModInitializer {
-    public static ModuleManager MODULES;
-    private static KeyBinding openGui;
+    private static KeyBinding openGuiKey;
 
     @Override
     public void onInitializeClient() {
-        MODULES = new ModuleManager();
-        MODULES.init();
+        Aether.init();
 
-        openGui = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.aether.gui", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, "Aether"
+        openGuiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.aether.open_gui",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_RIGHT_SHIFT,
+                "category.aether"
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (openGui.wasPressed()) {
-                if (client.currentScreen == null) client.setScreen(new ClickGuiScreen());
+            while (openGuiKey.wasPressed()) {
+                if (client.currentScreen == null) {
+                    client.setScreen(new ClickGuiScreen());
+                }
             }
-            MODULES.onTick();
+            Aether.MODULE_MANAGER.onTick();
         });
 
-        HudRenderCallback.EVENT.register((ctx, tc) -> MODULES.onHudRender(ctx, tc.getTickDelta(false)));
+        HudRenderCallback.EVENT.register((context, tickCounter) -> {
+            Aether.MODULE_MANAGER.onHudRender(context, tickCounter.getTickDelta(false));
+        });
 
-        System.out.println("[Aether] Loaded");
+        System.out.println("[Aether] Initialized v" + Aether.VERSION);
     }
 }
